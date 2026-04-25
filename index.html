@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RoadGuard AI — Hazard Detection & Crisis Response</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+ 
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🛣️ RoadGuard <span>AI</span></div>
+    <nav>
+      <a href="#report">Report Hazard</a>
+      <a href="#map-section">Live Map</a>
+      <a href="#feed">Recent Reports</a>
+    </nav>
+  </header>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Detect Road Hazards.<br/><span>Save Lives.</span></h1>
+      <p>Upload a photo of any road hazard — our AI instantly identifies it, alerts nearby users, and notifies authorities in real time.</p>
+      <a href="#report" class="btn-primary">Report a Hazard Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span id="total-reports">0</span><p>Reports Today</p></div>
+      <div class="stat"><span id="resolved-count">0</span><p>Resolved</p></div>
+      <div class="stat"><span id="active-count">0</span><p>Active Alerts</p></div>
+    </div>
+  </section>
+ 
+  <!-- REPORT SECTION -->
+  <section id="report" class="report-section">
+    <h2>📸 Report a Road Hazard</h2>
+    <p class="sub">Take or upload a photo — Gemini AI will analyze it automatically</p>
+ 
+    <div class="report-card">
+      <!-- Image Upload -->
+      <div class="upload-box" id="uploadBox" onclick="document.getElementById('imageInput').click()">
+        <img id="previewImg" src="" alt="" style="display:none"/>
+        <div id="uploadPlaceholder">
+          <div class="upload-icon">📷</div>
+          <p>Click to upload or take a photo</p>
+          <span>JPG, PNG supported</span>
+        </div>
+      </div>
+      <input type="file" id="imageInput" accept="image/*" capture="environment" style="display:none" onchange="previewImage(event)"/>
+ 
+      <!-- Location -->
+      <div class="form-group">
+        <label>📍 Your Location</label>
+        <div class="location-row">
+          <input type="text" id="locationInput" placeholder="Click 'Detect' or type manually"/>
+          <button class="btn-detect" onclick="detectLocation()">Detect GPS</button>
+        </div>
+      </div>
+ 
+      <!-- Description -->
+      <div class="form-group">
+        <label>📝 Brief Description (optional)</label>
+        <textarea id="descInput" placeholder="e.g. Large pothole near signal, waterlogging on road..."></textarea>
+      </div>
+ 
+      <!-- Analyze Button -->
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeHazard()">
+        🤖 Analyze with Gemini AI
+      </button>
+ 
+      <!-- AI Result -->
+      <div id="aiResult" class="ai-result" style="display:none">
+        <h3>🧠 AI Analysis Result</h3>
+        <div id="aiContent"></div>
+        <button class="btn-submit" onclick="submitReport()">✅ Submit Report & Alert Authorities</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- MAP SECTION -->
+  <section id="map-section" class="map-section">
+    <h2>🗺️ Live Hazard Map</h2>
+    <p class="sub">Real-time road hazards reported near you</p>
+    <div id="map"></div>
+  </section>
+ 
+  <!-- RECENT REPORTS FEED -->
+  <section id="feed" class="feed-section">
+    <h2>📋 Recent Hazard Reports</h2>
+    <div id="reportFeed" class="report-feed"></div>
+  </section>
+ 
+  <!-- SUCCESS TOAST -->
+  <div id="toast" class="toast" style="display:none">✅ Report submitted! Authorities alerted.</div>
+ 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
